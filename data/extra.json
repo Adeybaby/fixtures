@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T21:37:39.630Z",
+ "generated": "2026-12-09T21:57:07.790Z",
  "events": [
   {
    "id": "x:6n-2026-3",
@@ -138,6 +138,146 @@
     "name": "England",
     "score": "46",
     "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:tsdb-2396585",
+   "src": "englandwomen",
+   "sport": "rugby",
+   "teams": [
+    "rgw"
+   ],
+   "date": "2026-04-11T13:25:00Z",
+   "end": "",
+   "league": "Six Nations Women",
+   "venue": "Twickenham Stadium",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "33",
+    "winner": true,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Ireland",
+    "score": "12",
+    "winner": false,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:tsdb-2396587",
+   "src": "englandwomen",
+   "sport": "rugby",
+   "teams": [
+    "rgw"
+   ],
+   "date": "2026-04-18T12:30:00Z",
+   "end": "",
+   "league": "Six Nations Women",
+   "venue": "Murrayfield",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Scotland",
+    "score": "7",
+    "winner": false,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "84",
+    "winner": true,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:tsdb-2396590",
+   "src": "englandwomen",
+   "sport": "rugby",
+   "teams": [
+    "rgw"
+   ],
+   "date": "2026-04-25T13:15:00Z",
+   "end": "",
+   "league": "Six Nations Women",
+   "venue": "",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "62",
+    "winner": true,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Wales",
+    "score": "24",
+    "winner": false,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:tsdb-2396593",
+   "src": "englandwomen",
+   "sport": "rugby",
+   "teams": [
+    "rgw"
+   ],
+   "date": "2026-05-09T13:00:00Z",
+   "end": "",
+   "league": "Six Nations Women",
+   "venue": "Stadio Sergio Lanfranchi",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Italy",
+    "score": "33",
+    "winner": false,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "61",
+    "winner": true,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:tsdb-2396598",
+   "src": "englandwomen",
+   "sport": "rugby",
+   "teams": [
+    "rgw"
+   ],
+   "date": "2026-05-17T15:45:00Z",
+   "end": "",
+   "league": "Six Nations Women",
+   "venue": "Stade Atlantique",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "France",
+    "score": "28",
+    "winner": false,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "43",
+    "winner": true,
     "mine": true
    }
   },
