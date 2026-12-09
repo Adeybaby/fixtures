@@ -1,0 +1,285 @@
+{
+ "generated": "2026-12-09T21:37:39.630Z",
+ "events": [
+  {
+   "id": "x:6n-2026-3",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2026-02-07T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Allianz Stadium",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "48",
+    "winner": true,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Wales",
+    "score": "7",
+    "winner": false,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:6n-2026-5",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2026-02-14T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Scottish Gas Murrayfield",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Scotland",
+    "score": "31",
+    "winner": true,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "20",
+    "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:6n-2026-7",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2026-02-21T14:10:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Allianz Stadium",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "21",
+    "winner": false,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Ireland",
+    "score": "42",
+    "winner": true,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:6n-2026-12",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2026-03-07T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Stadio Olimpico",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Italy",
+    "score": "23",
+    "winner": true,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "18",
+    "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:6n-2026-15",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2026-03-14T20:10:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Stade de France",
+   "state": "post",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "France",
+    "score": "48",
+    "winner": true,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "46",
+    "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:6n-2027-1",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2027-02-05T20:10:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Aviva Stadium",
+   "state": "pre",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Ireland",
+    "score": "",
+    "winner": false,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "",
+    "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:6n-2027-6",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2027-02-14T15:10:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Allianz Stadium",
+   "state": "pre",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "",
+    "winner": false,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "France",
+    "score": "",
+    "winner": false,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:6n-2027-8",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2027-02-20T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Allianz Stadium",
+   "state": "pre",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "",
+    "winner": false,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Italy",
+    "score": "",
+    "winner": false,
+    "mine": false
+   }
+  },
+  {
+   "id": "x:6n-2027-12",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2027-03-06T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Principality Stadium",
+   "state": "pre",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "Wales",
+    "score": "",
+    "winner": false,
+    "mine": false
+   },
+   "away": {
+    "id": "",
+    "name": "England",
+    "score": "",
+    "winner": false,
+    "mine": true
+   }
+  },
+  {
+   "id": "x:6n-2027-14",
+   "src": "sixnations",
+   "sport": "rugby",
+   "teams": [
+    "rug"
+   ],
+   "date": "2027-03-13T16:40:00Z",
+   "end": "",
+   "league": "Six Nations",
+   "venue": "Allianz Stadium",
+   "state": "pre",
+   "detail": "",
+   "home": {
+    "id": "",
+    "name": "England",
+    "score": "",
+    "winner": false,
+    "mine": true
+   },
+   "away": {
+    "id": "",
+    "name": "Scotland",
+    "score": "",
+    "winner": false,
+    "mine": false
+   }
+  }
+ ]
+}

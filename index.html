@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fixtures">
+<meta name="robots" content="noindex">
+<title>Fixtures</title>
+<style>
+  :root {
+    color-scheme: dark light;
+    --bg:#0d1117; --bg2:#131a24; --card:#171e29; --card2:#1d2633; --text:#eef2f7; --muted:#8b98a9; --line:#263041;
+    --accent:#4cc38a; --w:#3fb950; --d:#8b98a9; --l:#f0605d; --live:#ff5d3b; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f3f5f8; --bg2:#e9edf3; --card:#ffffff; --card2:#f7f9fc; --text:#131822; --muted:#637083; --line:#dfe5ee;
+      --accent:#0f8a55; --w:#1a8f3c; --d:#7a8696; --l:#d1372f; --live:#e0451f; --shadow:0 6px 20px rgba(20,30,50,.08); }
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text);
+    background:radial-gradient(1200px 500px at 50% -200px, var(--bg2), var(--bg)) fixed, var(--bg); min-height:100vh; }
+  main { max-width:680px; margin:0 auto; padding:0 14px 60px; }
+
+  .top { position:sticky; top:0; z-index:5; margin:0 -14px; padding:14px 14px 10px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--line); }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  h1 { margin:0; font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); }
+  .status { font-size:12px; color:var(--muted); }
+  .status.err { color:var(--l); }
+  .iconbtn { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:17px; cursor:pointer; display:grid; place-items:center; }
+  .iconbtn.spin { animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .seg { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; margin-top:12px; }
+  .seg button { border:0; background:transparent; color:var(--muted); font:inherit; font-weight:650; padding:8px; border-radius:9px; cursor:pointer; transition:background .2s,color .2s; }
+  .seg button[aria-pressed="true"] { background:var(--accent); color:#06140d; }
+  @media (prefers-color-scheme: light) { .seg button[aria-pressed="true"] { color:#fff; } }
+
+  .chips { display:flex; gap:6px; overflow-x:auto; padding:10px 14px 2px; margin:0 -14px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:transform .15s, border-color .2s, background .2s; }
+  .chip:active { transform:scale(.95); }
+  .chip[aria-pressed="true"] { border-color:var(--c, var(--accent)); background:color-mix(in srgb, var(--c, var(--accent)) 22%, var(--card)); }
+
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin:22px 2px 8px; font-weight:700; }
+  .day { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; margin:18px 2px 8px; }
+  .day::after { content:""; flex:1; height:1px; background:var(--line); }
+  .day.today { color:var(--accent); }
+
+  .card { position:relative; display:grid; grid-template-columns:58px 1fr auto; gap:4px 12px; align-items:center; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:12px 14px 12px 18px; margin-bottom:8px; overflow:hidden; animation:rise .35s ease both; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--stripe, var(--accent)); }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .when { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.25; }
+  .when b { display:block; color:var(--text); font-size:15px; }
+  .sport { font-size:15px; }
+  .rows div { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:1px 0; }
+  .rows .mine span:first-child { font-weight:750; }
+  .rows .lost { color:var(--muted); }
+  .score { font-variant-numeric:tabular-nums; font-weight:700; text-align:right; }
+  .meta { grid-column:2 / -1; font-size:12px; color:var(--muted); }
+  .badge { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:800; color:#fff; }
+  .badge.W { background:var(--w); } .badge.D { background:var(--d); } .badge.L { background:var(--l); }
+
+  .live { color:var(--live); font-weight:800; font-size:12px; letter-spacing:.05em; display:inline-flex; align-items:center; gap:5px; }
+  .live::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--live); animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.35; transform:scale(.7); } }
+  .card.islive { border-color:color-mix(in srgb, var(--live) 55%, var(--line)); }
+
+  .hero { position:relative; border-radius:20px; padding:18px 18px 16px; margin-top:16px; color:#fff; overflow:hidden; box-shadow:var(--shadow);
+    background:linear-gradient(135deg, color-mix(in srgb, var(--stripe, var(--accent)) 88%, #000), color-mix(in srgb, var(--stripe, var(--accent)) 45%, #0b0f16)); animation:rise .4s ease both; }
+  .hero::after { content:attr(data-icon); position:absolute; right:-8px; bottom:-26px; font-size:120px; opacity:.16; transform:rotate(-14deg); }
+  .hero .k { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+  .hero .t { font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15; margin:8px 0 2px; }
+  .hero .t small { display:block; font-size:13px; font-weight:600; opacity:.8; letter-spacing:0; margin:2px 0; }
+  .hero .cd { display:inline-block; margin-top:10px; background:rgba(255,255,255,.18); padding:5px 11px; border-radius:999px; font-weight:750; font-size:13px; font-variant-numeric:tabular-nums; }
+  .hero .m { font-size:13px; opacity:.9; margin-top:8px; }
+
+  .form { display:flex; align-items:center; gap:6px; margin:14px 2px 0; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .skel { height:66px; border-radius:14px; margin-bottom:8px; background:linear-gradient(100deg, var(--card) 30%, var(--card2) 50%, var(--card) 70%); background-size:200% 100%; animation:shimmer 1.2s linear infinite; }
+  @keyframes shimmer { to { background-position:-200% 0; } }
+  .empty { text-align:center; color:var(--muted); padding:36px 0; }
+  footer { font-size:12px; color:var(--muted); margin-top:28px; text-align:center; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="bar">
+      <div><h1>Fix<span>tures</span></h1><div id="status" class="status">Loading...</div></div>
+      <button id="refresh" class="iconbtn" title="Refresh" aria-label="Refresh">&#8635;</button>
+    </div>
+    <div class="seg" id="tabs"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="out"><div style="height:16px"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <footer>Data from ESPN's public site API, fixturedownload.com and TheSportsDB. Not affiliated with any club or competition.</footer>
+</main>
+<script>
+// ---- Config: add or remove teams here ----
+const TEAMS = [
+  { key: 'lei', label: 'Leicester',  sport: 'football', id: '375',  colour: '#1f5fd1' },
+  { key: 'mkd', label: 'MK Dons',    sport: 'football', id: '390',  colour: '#c9971a' },
+  { key: 'wph', label: 'Phoenix',    sport: 'football', id: '8352', colour: '#d9a900' },
+  { key: 'enm', label: 'England M',  sport: 'football', id: '448',  colour: '#4d6fb3' },
+  { key: 'enw', label: 'England W',  sport: 'football', id: '5159', colour: '#c2378a' },
+  { key: 'cen', label: 'England',    sport: 'cricket',  id: '1',    colour: '#2a7fc9' },   // women: 975
+  { key: 'cnz', label: 'NZ',         sport: 'cricket',  id: '5',    colour: '#12a594' },   // women: 2563
+  // Rugby leagues: Six Nations, Nations Championship, World Cup, International Tests
+  { key: 'rug', label: 'England M',  sport: 'rugby',    id: '1',    colour: '#d6303a', leagues: ['180659', '17567', '164205', '289234'] },
+  // Women: ESPN only has the World Cup; the rest comes from data/extra.json
+  { key: 'rgw', label: 'England W',  sport: 'rugby',    id: '289249', colour: '#e8590c', leagues: ['289237'] }
+];
+const ICON = { football: '⚽', cricket: '🏏', rugby: '🏉' };
+const UPCOMING_PER_TEAM = 8;
+const RESULTS_PER_TEAM = 6;
+const CACHE_KEY = 'fixtures-cache-v2';
+// site.web.api works from browsers; site.api is blocked by Edge on some machines
+const SITE = 'https://site.web.api.espn.com/apis/site/v2/sports/';
+
+// ---- Data ----
+async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status + ' ' + url);
+  return r.json();
+}
+
+function scoreOf(c) {
+  const s = c && c.score;
+  if (s == null) return '';
+  if (typeof s === 'object') return s.displayValue != null ? String(s.displayValue) : '';
+  return String(s);
+}
+
+function mapEvent(ev, team, league) {
+  const comp = (ev.competitions && ev.competitions[0]) || {};
+  const cs = comp.competitors || [];
+  const home = cs.find(c => c.homeAway === 'home') || cs[0] || {};
+  const away = cs.find(c => c !== home) || {};
+  const st = comp.status || ev.status || {};
+  const type = st.type || {};
+  const side = c => {
+    const t = c.team || {};
+    const id = String(t.id || c.id || '');
+    return { id, name: (team.sport === 'cricket' ? (t.displayName || t.shortDisplayName) : (t.shortDisplayName || t.displayName)) || t.name || '?', score: scoreOf(c), winner: c.winner === true || c.winner === 'true', mine: id === String(team.id) };
+  };
+  return {
+    id: team.sport + ':' + ev.id, sport: team.sport, date: ev.date, end: ev.endDate || '', teams: [team.key],
+    league: league || '', venue: (comp.venue && comp.venue.fullName) || '',
+    state: type.state || 'pre', detail: st.summary || type.shortDetail || type.description || '',
+    home: side(home), away: side(away)
+  };
+}
+
+function trim(list) {
+  const seen = new Set();
+  const uniq = list.filter(e => e.date && !seen.has(e.id) && seen.add(e.id));
+  const results = uniq.filter(e => e.state === 'post').sort((a, b) => b.date.localeCompare(a.date)).slice(0, RESULTS_PER_TEAM);
+  const upcoming = uniq.filter(e => e.state !== 'post').sort((a, b) => a.date.localeCompare(b.date)).slice(0, UPCOMING_PER_TEAM);
+  return results.concat(upcoming);
+}
+
+async function loadFootball(team) {
+  const base = SITE + 'soccer/all/teams/' + team.id + '/schedule';
+  const [past, future] = await Promise.all([getJson(base), getJson(base + '?fixture=true')]);
+  const evs = [].concat(past.events || [], future.events || []);
+  return trim(evs.map(e => mapEvent(e, team, (e.league && (e.league.name || e.league.abbreviation)) || '')));
+}
+
+async function loadRugby(team) {
+  const y = new Date().getFullYear();
+  const jobs = [];
+  for (const lg of team.leagues) for (const yr of [y, y + 1]) jobs.push(getJson(SITE + 'rugby/' + lg + '/scoreboard?dates=' + yr));
+  const settled = await Promise.allSettled(jobs);
+  if (settled.every(s => s.status !== 'fulfilled')) throw new Error('rugby unavailable');
+  const out = [];
+  for (const s of settled) {
+    if (s.status !== 'fulfilled') continue;
+    const league = (s.value.leagues && s.value.leagues[0] && s.value.leagues[0].name) || '';
+    for (const ev of s.value.events || []) {
+      const e = mapEvent(ev, team, league);
+      if (e.home.mine || e.away.mine) out.push(e);
+    }
+  }
+  return trim(out);
+}
+
+async function loadCricket(team) {
+  const base = SITE + 'cricket/';
+  const panel = await getJson(base + 'scorepanel?team=' + team.id);
+  const raw = new Map();
+  const series = new Set();
+  const add = ev => { if (ev && ev.id) raw.set(String(ev.id), ev); };
+  for (const sc of panel.scores || []) {
+    if (sc.season && sc.season.type) series.add(String(sc.season.type));
+    for (const ev of sc.events || []) { add(ev); if (ev.season && ev.season.type) series.add(String(ev.season.type)); }
+  }
+  const covered = day => Array.from(raw.values()).some(ev => ev.date && ev.date.slice(0, 10) <= day && day <= (ev.endDate || ev.date).slice(0, 10));
+  for (const sid of series) {
+    let sb;
+    try { sb = await getJson(base + sid + '/scoreboard'); } catch (e) { continue; }
+    (sb.events || []).forEach(add);
+    const cal = ((sb.leagues && sb.leagues[0] && sb.leagues[0].calendar) || []).map(c => typeof c === 'string' ? c : (c && c.startDate)).filter(Boolean).sort();
+    let fetches = 0;
+    for (const iso of cal) {
+      const day = iso.slice(0, 10);
+      if (covered(day)) continue;
+      if (++fetches > 14) break;
+      try { const d = await getJson(base + sid + '/scoreboard?dates=' + day.replace(/-/g, '')); (d.events || []).forEach(add); } catch (e) { /* skip that day */ }
+    }
+  }
+  const out = [];
+  for (const ev of raw.values()) {
+    const league = String(ev.description || '').split(' at ')[0];
+    const e = mapEvent(ev, team, league);
+    if (e.home.mine || e.away.mine) out.push(e);
+  }
+  return trim(out);
+}
+
+const LOADERS = { football: loadFootball, rugby: loadRugby, cricket: loadCricket };
+
+async function loadAll() {
+  const settled = await Promise.allSettled(TEAMS.map(t => LOADERS[t.sport](t)));
+  const byId = new Map();
+  const errors = [];
+  settled.forEach((s, i) => {
+    if (s.status !== 'fulfilled') { errors.push(ICON[TEAMS[i].sport] + ' ' + TEAMS[i].label); return; }
+    for (const e of s.value) {
+      const have = byId.get(e.id);
+      if (!have) { byId.set(e.id, e); continue; }
+      for (const k of e.teams) if (!have.teams.includes(k)) have.teams.push(k);
+      have.home.mine = have.home.mine || e.home.mine;
+      have.away.mine = have.away.mine || e.away.mine;
+    }
+  });
+  const events = Array.from(byId.values());
+  // Pre-fetched fixtures from sources that do not allow browser calls (see scripts/update-data.mjs)
+  try {
+    const extra = await getJson('data/extra.json?t=' + Math.floor(Date.now() / 3600000));
+    for (const x of extra.events || []) {
+      const day = String(x.date).slice(0, 10);
+      const dup = events.some(e => e.sport === x.sport && e.date.slice(0, 10) === day && e.teams.some(k => x.teams.includes(k)));
+      // Skip old results once the team already has a full set of newer ones
+      const posts = events.filter(e => e.state === 'post' && e.teams.some(k => x.teams.includes(k))).map(e => e.date).sort();
+      const stale = x.state === 'post' && posts.length >= RESULTS_PER_TEAM && x.date < posts[0];
+      if (!dup && !stale) events.push(x);
+    }
+  } catch (e) { /* no extra data, for example when opened from disk */ }
+  return { events, errors, fetched: new Date().toISOString() };
+}
+
+// ---- UI (skipped when run under Node for testing) ----
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const TEAM = Object.fromEntries(TEAMS.map(t => [t.key, t]));
+  let data = { events: [], errors: [], fetched: null };
+  let filter = 'all', tab = 'upcoming', timer = null, busy = false;
+  const hash = location.hash.slice(1).split('/');
+  if (hash[0] === 'results') tab = 'results';
+  if (hash[1] && TEAMS.some(t => t.key === hash[1])) filter = hash[1];
+  document.head.insertAdjacentHTML('beforeend', '<style>.quiet .card,.quiet .hero{animation:none}</style>');
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const timeFmt = new Intl.DateTimeFormat('en-NZ', { hour: 'numeric', minute: '2-digit' });
+  const dayFmt = new Intl.DateTimeFormat('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' });
+  const dayFmtY = new Intl.DateTimeFormat('en-NZ', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const sod = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+  function dayLabel(d) {
+    const diff = Math.round((sod(d) - sod(new Date())) / 864e5);
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Tomorrow';
+    if (diff === -1) return 'Yesterday';
+    return (d.getFullYear() === new Date().getFullYear() ? dayFmt : dayFmtY).format(d);
+  }
+
+  function until(d) {
+    const mins = Math.round((d.getTime() - Date.now()) / 6e4);
+    if (mins <= 0) return 'Starting now';
+    if (mins < 60) return 'in ' + mins + ' min';
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 48) return 'in ' + hrs + 'h ' + (mins % 60) + 'm';
+    return 'in ' + Math.round(hrs / 24) + ' days';
+  }
+
+  function colours(e) { return e.teams.map(k => TEAM[k] && TEAM[k].colour).filter(Boolean); }
+
+  function outcome(e) {
+    if (e.home.mine === e.away.mine) return '';
+    const me = e.home.mine ? e.home : e.away, them = e.home.mine ? e.away : e.home;
+    if (me.winner) return 'W';
+    if (them.winner) return 'L';
+    if (e.sport === 'cricket' || me.score === '' || them.score === '') return '';
+    const x = Number(me.score), y = Number(them.score);
+    if (Number.isNaN(x) || Number.isNaN(y)) return '';
+    return x === y ? 'D' : (x > y ? 'W' : 'L');
+  }
+
+  function row(e, s, other) {
+    const cls = [s.mine ? 'mine' : '', e.state === 'post' && other.winner && !s.winner ? 'lost' : ''].join(' ').trim();
+    return '<div class="' + cls + '"><span>' + esc(s.name) + '</span><span class="score">' + esc(e.state === 'pre' ? '' : s.score) + '</span></div>';
+  }
+
+  function card(e) {
+    const d = new Date(e.date);
+    const live = e.state === 'in';
+    const cs = colours(e);
+    const stripe = cs.length > 1 ? 'linear-gradient(' + cs.join(',') + ')' : (cs[0] || '');
+    const when = e.state === 'pre' ? '<b>' + esc(timeFmt.format(d)) + '</b>' : (live ? '<span class="live">LIVE</span>' : '<b>' + (e.sport === 'cricket' ? 'End' : 'FT') + '</b>');
+    const res = e.state === 'post' ? outcome(e) : '';
+    const showDetail = live || (e.sport === 'cricket' && e.state === 'post');
+    const meta = [e.league, showDetail ? e.detail : '', e.state === 'pre' ? e.venue : ''].filter(Boolean).join(' · ');
+    return '<div class="card' + (live ? ' islive' : '') + '" style="--stripe:' + esc(stripe) + '">' +
+      '<div class="when">' + when + '<span class="sport">' + ICON[e.sport] + '</span></div>' +
+      '<div class="rows">' + row(e, e.home, e.away) + row(e, e.away, e.home) + '</div>' +
+      (res ? '<div class="badge ' + res + '">' + res + '</div>' : '<div></div>') +
+      '<div class="meta">' + esc(meta) + '</div></div>';
+  }
+
+  function hero(e) {
+    const d = new Date(e.date);
+    const c = colours(e)[0] || '';
+    return '<div class="hero" data-icon="' + ICON[e.sport] + '" style="--stripe:' + esc(c) + '">' +
+      '<div class="k">Next up · ' + esc(e.league) + '</div>' +
+      '<div class="t">' + esc(e.home.name) + '<small>v</small>' + esc(e.away.name) + '</div>' +
+      '<div class="cd" id="cd" data-date="' + esc(e.date) + '">' + esc(until(d)) + '</div>' +
+      '<div class="m">' + esc([dayLabel(d) + ', ' + timeFmt.format(d), e.venue].filter(Boolean).join(' · ')) + '</div></div>';
+  }
+
+  function grouped(list) {
+    let html = '', last = '';
+    for (const e of list) {
+      const label = dayLabel(new Date(e.date));
+      if (label !== last) { html += '<div class="day' + (label === 'Today' ? ' today' : '') + '">' + esc(label) + '</div>'; last = label; }
+      html += card(e);
+    }
+    return html;
+  }
+
+  function button(host, cls, value, label, current, colour, onPick) {
+    const b = document.createElement('button');
+    if (cls) b.className = cls;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(value === current));
+    if (colour) b.style.setProperty('--c', colour);
+    b.onclick = () => onPick(value);
+    host.appendChild(b);
+  }
+
+  function render(animate) {
+    try { history.replaceState(null, '', '#' + tab + (filter === 'all' ? '' : '/' + filter)); } catch (e) { /* not allowed here */ }
+    const tabs = $('tabs'); tabs.innerHTML = '';
+    button(tabs, '', 'upcoming', 'Upcoming', tab, '', v => { tab = v; render(true); });
+    button(tabs, '', 'results', 'Results', tab, '', v => { tab = v; render(true); });
+    const chips = $('chips'); const scroll = chips.scrollLeft; chips.innerHTML = '';
+    button(chips, 'chip', 'all', 'All', filter, '', v => { filter = v; render(true); });
+    TEAMS.forEach(t => button(chips, 'chip', t.key, ICON[t.sport] + ' ' + t.label, filter, t.colour, v => { filter = v; render(true); }));
+    chips.scrollLeft = scroll;
+
+    const mine = data.events.filter(e => filter === 'all' || e.teams.includes(filter));
+    let html = '';
+    if (tab === 'upcoming') {
+      const live = mine.filter(e => e.state === 'in').sort((a, b) => a.date.localeCompare(b.date));
+      const pre = mine.filter(e => e.state === 'pre').sort((a, b) => a.date.localeCompare(b.date));
+      if (live.length) html += '<h2>Live now</h2>' + live.map(card).join('');
+      if (pre.length) html += hero(pre[0]) + grouped(pre.slice(1));
+      if (!live.length && !pre.length) html = '<div class="empty">No fixtures listed yet.</div>';
+    } else {
+      const post = mine.filter(e => e.state === 'post').sort((a, b) => b.date.localeCompare(a.date));
+      if (filter !== 'all') {
+        const form = post.slice(0, 5).reverse().map(outcome).filter(Boolean);
+        if (form.length) html += '<div class="form">Form ' + form.map(r => '<span class="badge ' + r + '">' + r + '</span>').join('') + '</div>';
+      }
+      html += post.length ? grouped(post) : '<div class="empty">No results yet.</div>';
+    }
+    const out = $('out');
+    out.classList.toggle('quiet', !animate);
+    out.innerHTML = html;
+
+    const st = $('status');
+    let s = data.fetched ? 'Updated ' + timeFmt.format(new Date(data.fetched)) : '';
+    if (data.errors.length) s += (s ? ' · ' : '') + 'Failed: ' + data.errors.join(', ');
+    st.className = 'status' + (data.errors.length ? ' err' : '');
+    st.textContent = s;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    const anyLive = data.events.some(e => e.state === 'in');
+    timer = setTimeout(() => { if (document.visibilityState === 'visible') refresh(false); else schedule(); }, anyLive ? 120000 : 900000);
+  }
+
+  async function refresh(animate) {
+    if (busy) return;
+    busy = true;
+    $('refresh').classList.add('spin');
+    try {
+      const fresh = await loadAll();
+      if (fresh.events.length) data = fresh; else data.errors = fresh.errors.length ? fresh.errors : ['all sources'];
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) { /* storage unavailable */ }
+    } catch (e) {
+      data.errors = ['all sources'];
+    }
+    busy = false;
+    $('refresh').classList.remove('spin');
+    render(animate);
+    schedule();
+  }
+
+  let hadCache = false;
+  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); if (c && c.events && c.events.length) { data = c; hadCache = true; render(true); } } catch (e) { /* no cache */ }
+  $('refresh').onclick = () => refresh(true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && data.fetched && Date.now() - new Date(data.fetched).getTime() > 120000) refresh(false);
+  });
+  setInterval(() => { const el = $('cd'); if (el) el.textContent = until(new Date(el.dataset.date)); }, 30000);
+  refresh(!hadCache);
+}
+</script>
+</body>
+</html>
